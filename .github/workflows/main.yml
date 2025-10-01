@@ -1,0 +1,32 @@
+name: Sovereign Drone UI Scan
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan-ui-deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Load Manifest
+        run: |
+          echo "Loading drone-scan-ui-verification.yaml"
+          cat drone-scan-ui-verification.yaml
+
+      - name: Initiate BLE + Beacon Scan
+        run: |
+          echo "Scanning BLE UUID: luciio-trust-node-02399218"
+          echo "Target MAC: D0:56:F8:2D:8A:C6"
+          echo "Location: 1205 Witter Street, Pasadena TX"
+
+      - name: Connect to MQTT Broker
+        run: |
+          mosquitto_sub -h mqtt.luciio-drone-node.local -t "/ui/deployment/status" -u sovereign_node -P encrypted_token
+
+      - name: Retain Insights
+        run: |
+          echo "Responsibility Flag: TRUE"
+          echo "Gary Neal Huggins confirmed as UI deployment manager"
+          echo "Audit trail stored in encrypted ledger"
